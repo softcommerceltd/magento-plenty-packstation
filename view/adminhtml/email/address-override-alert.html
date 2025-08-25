@@ -1,0 +1,91 @@
+<!--
+/**
+ * Copyright © Soft Commerce Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<!--@subject {{trans "CRITICAL: PackStation Address Override - Order %order_id" order_id=$order_id}} @-->
+<!--@vars {
+"var message":"Alert Message",
+"var order_id":"Order ID",
+"var customer_id":"Customer ID",
+"var original_street":"Original Street",
+"var original_city":"Original City",
+"var original_postcode":"Original Postcode",
+"var transformed_street":"Transformed Street",
+"var transformed_city":"Transformed City",
+"var transformed_postcode":"Transformed Postcode"
+} @-->
+
+<h2 style="color: #dc3545;">{{trans "Critical PackStation Address Override Alert"}}</h2>
+
+<div style="background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; margin: 10px 0;">
+    <strong>{{trans "A customer's address has been replaced with a delivery location address during order export."}}</strong>
+</div>
+
+<p><strong>{{trans "Message:"}}</strong> {{var message|escape}}</p>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%; margin: 10px 0;">
+    <tr style="background-color: #f5f5f5;">
+        <th style="text-align: left;" colspan="2">{{trans "Order Information"}}</th>
+    </tr>
+    <tr>
+        <td width="30%"><strong>{{trans "Order ID:"}}</strong></td>
+        <td>{{var order_id|escape}}</td>
+    </tr>
+    <tr>
+        <td><strong>{{trans "Customer ID:"}}</strong></td>
+        <td>{{var customer_id|escape}}</td>
+    </tr>
+</table>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%; margin: 10px 0;">
+    <tr style="background-color: #d4edda;">
+        <th style="text-align: left;" colspan="2">{{trans "Original Customer Address"}}</th>
+    </tr>
+    <tr>
+        <td width="30%"><strong>{{trans "Street:"}}</strong></td>
+        <td>{{var original_street|escape}}</td>
+    </tr>
+    <tr>
+        <td><strong>{{trans "City:"}}</strong></td>
+        <td>{{var original_city|escape}}</td>
+    </tr>
+    <tr>
+        <td><strong>{{trans "Postcode:"}}</strong></td>
+        <td>{{var original_postcode|escape}}</td>
+    </tr>
+</table>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%; margin: 10px 0;">
+    <tr style="background-color: #f8d7da;">
+        <th style="text-align: left;" colspan="2">{{trans "Transformed Delivery Location Address"}}</th>
+    </tr>
+    <tr>
+        <td width="30%"><strong>{{trans "Street:"}}</strong></td>
+        <td>{{var transformed_street|escape}}</td>
+    </tr>
+    <tr>
+        <td><strong>{{trans "City:"}}</strong></td>
+        <td>{{var transformed_city|escape}}</td>
+    </tr>
+    <tr>
+        <td><strong>{{trans "Postcode:"}}</strong></td>
+        <td>{{var transformed_postcode|escape}}</td>
+    </tr>
+</table>
+
+<div style="background-color: #e9ecef; padding: 15px; margin: 20px 0 10px 0; border-left: 4px solid #dc3545;">
+    <strong>{{trans "Action Required:"}}</strong><br/>
+    {{trans "This address transformation may indicate a configuration issue. The customer's actual delivery address has been replaced with a PackStation/Post Office address. Please verify:"}}
+    <ul>
+        <li>{{trans "The delivery location data is correct"}}</li>
+        <li>{{trans "The customer intended to use this pickup location"}}</li>
+        <li>{{trans "The order will be delivered to the correct address"}}</li>
+    </ul>
+</div>
+
+<hr style="margin: 20px 0;"/>
+<p style="font-size: 12px; color: #6c757d;">
+    {{trans "This automated alert was triggered by the PlentyMarkets PackStation module. To disable these alerts, please update your system configuration."}}
+</p>
