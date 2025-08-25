@@ -4,4 +4,28 @@
     <type name="SoftCommerce\PlentyOrderProfile\Model\OrderExportService\Generator\OrderAddress">
         <plugin name="plenty_packstation_order_address_export_generator" type="SoftCommerce\PlentyPackstation\Plugin\OrderAddressExportGeneratorPlugin"/>
     </type>
+    <type name="SoftCommerce\PlentyPackstation\Plugin\OrderAddressExportGeneratorPlugin">
+        <arguments>
+            <argument name="logger" xsi:type="object">SoftCommerce\PlentyPackstation\Logger</argument>
+        </arguments>
+    </type>
+    <virtualType name="SoftCommerce\PlentyPackstation\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">plenty_packstation</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">SoftCommerce\PlentyPackstation\Logger\Handler</item>
+                <item name="mail" xsi:type="object">SoftCommerce\PlentyPackstation\MailHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="SoftCommerce\PlentyPackstation\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/plenty_packstation.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="SoftCommerce\PlentyPackstation\MailHandler" type="SoftCommerce\Core\Logger\Handler\MailStreamHandler">
+        <arguments>
+            <argument name="level" xsi:type="const">Monolog\Logger::CRITICAL</argument>
+        </arguments>
+    </virtualType>
 </config>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Soft Commerce Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template
+        id="plenty_packstation_address_alert"
+        label="PackStation Address Override Alert"
+        file="address-override-alert.html"
+        type="html"
+        module="SoftCommerce_PlentyPackstation"
+        area="adminhtml"/>
+</config>
