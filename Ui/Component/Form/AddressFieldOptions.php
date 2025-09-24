@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SoftCommerce\PlentyPackstation\Ui\Component\Form;
 
 use Magento\Framework\Data\OptionSourceInterface;
-use SoftCommerce\PlentyCustomerRestApi\Model\AddressInterface;
+use SoftCommerce\PlentyCustomer\RestApi\AddressInterface;
 
 /**
  * @inheritDoc
