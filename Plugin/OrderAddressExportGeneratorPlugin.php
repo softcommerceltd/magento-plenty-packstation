@@ -34,9 +34,10 @@ class OrderAddressExportGeneratorPlugin
      * @param LoggerInterface $logger
      */
     public function __construct(
-        private OrderSelectionManager $orderSelectionManager,
-        private LoggerInterface $logger
-    ) {}
+        private readonly OrderSelectionManager $orderSelectionManager,
+        private readonly LoggerInterface $logger
+    ) {
+    }
 
     /**
      * @param OrderAddress $subject
@@ -179,7 +180,7 @@ class OrderAddressExportGeneratorPlugin
             ($originalPostcode && $originalPostcode !== $transformedPostcode)
         ) {
             try {
-                $messageStorage = $subject->getContext()->getMessageStorage();
+                $messageCollector = $subject->getContext()->getMessageCollector();
                 $processorId = $subject->getContext()->getProcessorId();
 
                 $warningMessage = __(
@@ -195,13 +196,13 @@ class OrderAddressExportGeneratorPlugin
                     $originalAddress['customer_id'] ?? 'unknown'
                 );
 
-                $messageStorage->addData(
-                    $warningMessage,
+                $messageCollector->addMessage(
                     $processorId,
+                    $warningMessage,
                     StatusInterface::WARNING
                 );
             } catch (\Exception $e) {
-                // If we can't access message storage, at least log the warning
+                // If we can't access message collector, at least log the warning
                 $this->logger->warning(
                     'Significant address change detected during PackStation transformation',
                     [

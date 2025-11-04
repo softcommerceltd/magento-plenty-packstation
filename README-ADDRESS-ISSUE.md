@@ -2,7 +2,7 @@
 
 ## Problem Description
 
-Customer orders are being exported to PlentyMarkets with incorrect addresses when a delivery location (PackStation, Post Office, etc.) is selected. The plugin replaces the customer's actual address with the delivery location address, causing confusion.
+Customer orders are being exported to PlentyONE with incorrect addresses when a delivery location (PackStation, Post Office, etc.) is selected. The plugin replaces the customer's actual address with the delivery location address, causing confusion.
 
 ### Example Case
 
