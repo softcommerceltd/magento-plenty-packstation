@@ -13,7 +13,7 @@ use Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes;
 use Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Selection\OrderSelectionManager;
 use Psr\Log\LoggerInterface;
 use SoftCommerce\Core\Model\Source\StatusInterface;
-use SoftCommerce\PlentyCustomerRestApi\Model\AddressInterface as HttpClient;
+use SoftCommerce\PlentyCustomer\RestApi\AddressInterface as HttpClient;
 use SoftCommerce\PlentyOrderProfile\Model\OrderExportService\Generator\OrderAddress;
 
 /**
@@ -30,27 +30,13 @@ class OrderAddressExportGeneratorPlugin
     private const SERVICEPOINT = 'servicepoint';
 
     /**
-     * @var OrderSelectionManager
-     */
-    private OrderSelectionManager $orderSelectionManager;
-
-    /**
-     * @var LoggerInterface
-     */
-    private LoggerInterface $logger;
-
-
-    /**
      * @param OrderSelectionManager $orderSelectionManager
      * @param LoggerInterface $logger
      */
     public function __construct(
-        OrderSelectionManager $orderSelectionManager,
-        LoggerInterface $logger
-    ) {
-        $this->orderSelectionManager = $orderSelectionManager;
-        $this->logger = $logger;
-    }
+        private OrderSelectionManager $orderSelectionManager,
+        private LoggerInterface $logger
+    ) {}
 
     /**
      * @param OrderAddress $subject
