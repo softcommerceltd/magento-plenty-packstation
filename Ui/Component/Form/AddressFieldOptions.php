@@ -15,7 +15,7 @@ class AddressFieldOptions implements OptionSourceInterface
     /**
      * @var array
      */
-    private $addressFields = [
+    private array $addressFields = [
         AddressInterface::ADDRESS1,
         AddressInterface::ADDRESS2,
         AddressInterface::ADDRESS3,

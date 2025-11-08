@@ -26,8 +26,8 @@ class OrderAddressExportGeneratorPlugin
     /**#@+
      * PackStation metadata
      */
-    private const POSTOFFICE = 'postoffice';
-    private const SERVICEPOINT = 'servicepoint';
+    private const string POSTOFFICE = 'postoffice';
+    private const string SERVICEPOINT = 'servicepoint';
 
     /**
      * @param OrderSelectionManager $orderSelectionManager
